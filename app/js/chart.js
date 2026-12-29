@@ -63,6 +63,7 @@
     const seg = (test) => now.map((p, i) => i && test(p) ? `M${f(x(now[i - 1].t))} ${f(y(now[i - 1].v))}L${f(x(p.t))} ${f(y(p.v))}` : '').join('');
     /* The land in front runs level to both edges of the window; only the light line is your data. */
     const land = `M0 ${f(y(now[0].v))} ` + path(now).replace('M', 'L') + ` H${W} V${H} H0 Z`;
+    /* Where last year was lighter its ridge is behind the land, so its edge is also drawn as a line in front. */
     const hill = back.length ? `${path(back)} ${W - x(back.at(-1).t) < 40 ? 'H' + W + ' ' : ''}V${H} H${f(x(back[0].t))} Z` : '';
     const ex = x(end), ey = y(pts.at(-1).v), hasGap = now.some((p) => p.days > GAP);
     const shown = now.filter((p) => p.e), dots = shown.length > 1 && right / shown.length > 13;
@@ -75,7 +76,7 @@
     const labels = months(start, end, perDay, 40, W - g - 30).map((m) => `<text x="${f(m.x)}" y="${H - 58}" text-anchor="middle" font-size="15" fill="#fff">${m.text}</text>`).join('');
 
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" font-weight="600" aria-hidden="true">
-      <path d="${hill}" fill="#86b9bd"/><path d="${land}" fill="#17606a"/>${ticks}
+      <path d="${hill}" fill="#86b9bd"/><path d="${land}" fill="#17606a"/>${back.length ? `<path d="${path(back)}" fill="none" stroke="#86b9bd" stroke-width="2" stroke-linejoin="round"/>` : ''}${ticks}
       <g fill="none" stroke="#fff3d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="${seg((p) => p.days <= GAP)}"/><path d="${seg((p) => p.days > GAP)}" stroke-dasharray="1 7"/></g>
       ${dots ? shown.map((p) => `<circle cx="${f(x(p.t))}" cy="${f(y(p.v))}" r="4" fill="#fff3d6" stroke="#17606a" stroke-width="2"/>`).join('') : ''}${labels}
       <circle cx="${f(ex)}" cy="${f(ey)}" r="26" fill="#ff8a3d" fill-opacity=".28"/><circle cx="${f(ex)}" cy="${f(ey)}" r="12" fill="#ff7a2b" stroke="#fff3d6" stroke-width="3"/>
