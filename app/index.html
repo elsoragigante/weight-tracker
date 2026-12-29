@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Weight Tracker</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237cc4e4'/%3E%3Ccircle cx='22' cy='12' r='5' fill='%23ff7a2b'/%3E%3Cpath d='M0 15l7-3 8 7 6-2 11 7v1a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7z' fill='%2317606a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>Weight</h1>
+    <div class="seg" id="ranges" role="group" aria-label="Time shown">
+      <button data-range="3m">3 months</button><button data-range="1y">1 year</button><button data-range="all">All</button>
+    </div>
+    <div class="seg" id="units" role="group" aria-label="Units">
+      <button data-unit="lb">lb</button><button data-unit="kg">kg</button>
+    </div>
+    <div class="links">
+      <button id="open-list">Weigh-ins</button><button id="backup">Back up</button><button id="open-settings">Settings</button>
+    </div>
+  </header>
+
+  <section class="top">
+    <div class="now">
+      <div id="empty" hidden>
+        <p class="hello">Add your first weight</p>
+        <p class="lead">It becomes the start of your ridgeline.</p>
+      </div>
+      <div id="latest">
+        <p class="big"><span id="value"></span><span class="unit" id="value-unit"></span></p>
+        <p class="lead" id="change"></p>
+      </div>
+      <p id="bmi"></p>
+      <button class="text" id="add-height" hidden>Add your height to see your BMI</button>
+    </div>
+    <form class="entry" id="entry" novalidate>
+      <div class="entry-head"><label for="weight" id="weight-label">Weight</label><input type="date" id="date" aria-label="Date of this weigh-in" required></div>
+      <div class="entry-row"><input id="weight" inputmode="decimal" autocomplete="off" aria-describedby="entry-error"><button class="go" id="save">Save</button></div>
+      <p class="error" id="entry-error" role="alert"></p>
+    </form>
+  </section>
+
+  <div class="chart" id="chart" tabindex="0" role="img"></div>
+</div>
+
+<dialog id="list" aria-labelledby="list-title">
+  <div class="dialog-head"><h2 id="list-title">Weigh-ins</h2><button class="plain" data-close>Close</button></div>
+  <p id="list-empty">Nothing here yet.</p>
+  <table id="list-table">
+    <thead><tr><th>Date</th><th id="list-unit"></th><th>Change</th><th>BMI</th><th><span class="sr">Edit or delete</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="dialog-head"><h2 id="settings-title">Settings</h2><button class="plain" data-close>Close</button></div>
+  <h3>Height</h3>
+  <p>Used only to work out your BMI.</p>
+  <form id="height" novalidate>
+    <span class="height-lb"><input id="feet" inputmode="numeric" autocomplete="off"><label for="feet">ft</label><input id="inches" inputmode="decimal" autocomplete="off"><label for="inches">in</label></span>
+    <span class="height-kg"><input id="cm" inputmode="decimal" autocomplete="off"><label for="cm">cm</label></span>
+    <button class="go">Save height</button>
+  </form>
+  <p class="error" id="height-error" role="alert"></p>
+  <h3>Your data</h3>
+  <p id="backup-status"></p>
+  <div class="actions">
+    <button class="plain" id="backup-2">Back up</button>
+    <button class="plain" id="restore">Restore a backup</button>
+    <button class="plain" id="export">Export spreadsheet</button>
+    <input type="file" id="restore-file" accept=".json,application/json" hidden>
+  </div>
+  <p>A backup holds everything and can be restored. The spreadsheet (CSV) opens in Numbers or Excel.</p>
+  <h3>Shortcuts</h3>
+  <p>Cmd+S backs up. Cmd+Z undoes and Shift+Cmd+Z redoes. With the graph selected, the arrow keys step through your weigh-ins.</p>
+</dialog>
+
+<div id="toast" role="status" hidden><span id="toast-text"></span><button id="toast-undo">Undo</button></div>
+
+<script src="js/store.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

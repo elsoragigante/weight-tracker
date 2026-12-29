@@ -1,0 +1,10 @@
+# Your own health data: backups, spreadsheet exports and Apple Health files stay out of the repository.
+*.json
+*.csv
+*.xml
+*.zip
+backups/*
+!backups/README.md
+apple_health_export/
+
+.DS_Store
