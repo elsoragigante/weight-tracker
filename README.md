@@ -2,6 +2,10 @@
 
 A private, offline weight log with your weight drawn as a ridgeline. Double-click **`Weight Tracker.html`** to open it. There is no server, no account, nothing to install and no build step.
 
+![Weight Tracker showing a year of weekly weigh-ins as a ridgeline, with the year before behind it](docs/screenshot.png)
+
+*The weights shown are made up.*
+
 ## Using it
 
 - Type your weight and press Return. The date is today's; change it to add an older weigh-in. There is one weigh-in per date, so saving again on the same date updates it.
