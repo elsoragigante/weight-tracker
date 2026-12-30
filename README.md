@@ -21,6 +21,14 @@ A private, offline weight log with your weight drawn as a ridgeline. Double-clic
 - **Export spreadsheet** in Settings downloads every weigh-in as a CSV file for Numbers or Excel.
 - Git ignores backups, spreadsheets and Apple Health files, so your health data stays out of the repository.
 
+## Giving it a Mac icon
+
+The app's icon is `icons/ridgeline.png`. The `icons` folder also has three alternatives: `letter-w`, `sun-dial` and `scale`, each as a PNG and an SVG.
+
+1. In Finder, right-click `Weight Tracker.html` and choose **Make Alias**. Put the alias wherever you like, such as the Desktop.
+2. Open the PNG in Preview, then press Cmd+A and Cmd+C.
+3. Click the alias, press Cmd+I, click the small icon at the top of the window that opens, and press Cmd+V.
+
 ## Moving to a new version
 
 Press **Back up** first, replace the folder with the new one in the same place, and open it. If it opens empty, restore the backup.

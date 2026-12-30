@@ -10,6 +10,7 @@ A portable weight log opened from disk (`file://`) by double-clicking `Weight Tr
 
 ## Layout
 - `app/js/store.js`: data, checks, units, undo, backup and CSV text. `app/js/chart.js`: the graph. `app/js/app.js`: the screen. They load in that order and share `window.WT`.
+- `icons/`: Mac icons, 1024 px, drawn to the edges. `ridgeline` is the app's icon and the tab icon; the others are alternatives.
 
 ## Data
 localStorage `weight-tracker.data`, and backups: `{ app: "weight-tracker", version: 1, settings: { unit: "lb"|"kg", heightCm: number|null }, entries: [{ date: "YYYY-MM-DD", value, unit }] }`.
